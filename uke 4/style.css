@@ -52,5 +52,6 @@ button {
   cursor: pointer;
 }
 .dpad button { width: 50px; height: 50px; font-size: 24px; }
-button:hover { background-color: #dce8d6; }
+button:hover { background-color: #dce8d6; 
+}
 .restart { font-size: 16px; }

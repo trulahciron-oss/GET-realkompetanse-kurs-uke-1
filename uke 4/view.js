@@ -2,10 +2,10 @@
 const emptySquare = `<div class="square"></div>`;
 const playerSquare = `<div class="square player">🧭</div>`;
 
-updateView();
+
 function updateView() {
   document.getElementById("app").innerHTML = /*HTML*/ `
-     <main>
+    <main>
       <h1>Skattejakt</h1>
       <p>Finn den skjulte skatten ved å bevege deg rundt på brettet!</p>
       <div>${generateInformation()}</div>
@@ -24,23 +24,33 @@ function updateView() {
 
 function generateInformation() {
   return /*HTML*/ `
-    <p>Antall trekk: 0</p>
+    <p>Antall trekk: ${moves}</p>
     <div class="board">${showBoard()}</div>
-    <div class="status">Finn skatten!</div>
+    <div class="status">${getStatusMessage()}</div>
   `;
 }
 
-// Brettet er foreløpig hardkodet: spilleren står alltid i første rute.
-// Endre funksjonen slik at den bruker playerIndex og boardSize.
 function showBoard() {
-  return drawPattern(0) + playerSquare + drawPattern(24);
-  
+  const before = drawPattern(playerIndex);
+  const current = gameOver ? `<div class="square won">🧭💎</div>` : playerSquare;
+  const after = drawPattern(boardSize - playerIndex - 1);
+
+  return before + current + after;
 }
 
-// Ferdig hjelpefunksjon. repeat() gjentar en tekst et gitt antall ganger.
-// Eksempel: drawPattern(3) returnerer HTML for tre tomme ruter.
 function drawPattern(amount) {
   return emptySquare.repeat(amount);
 }
 
-// TODO: Lag en funksjon med returverdi som gir en passende statusmelding.
+function getStatusMessage() {
+  if (gameOver) {
+    return `Du fant skatten på ${moves} trekk!`;
+  }
+  if (moves >= maxMoves) {
+    return `Du har brukt opp alle trekkene. Prøv igjen!`;
+  }
+  return "Finn skatten!";
+}
+
+
+

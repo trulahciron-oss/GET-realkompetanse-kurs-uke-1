@@ -1,24 +1,50 @@
 // CONTROLLER
+function applyMove(steps) {
+  if (gameOver || moves >= maxMoves) {
+    return;
+  }
+  playerIndex += steps;
+  moves++;
+  checkTreasure();
+  updateView();
+}
 
 function moveRight() {
-  // TODO: Flytt spilleren én rute til høyre hvis det er lov.
+  if (!gameOver && playerIndex % rowSize !== rowSize - 1) {
+    applyMove(1);
+  }
 }
-
 function moveLeft() {
-  // TODO: Flytt spilleren én rute til venstre hvis det er lov.
+  if (!gameOver && playerIndex % rowSize !== 0) {
+    applyMove(-1);
+  }
 }
-
 function moveDown() {
-  // TODO: Flytt spilleren én rad ned hvis det er lov.
+  if (!gameOver && playerIndex + rowSize < boardSize) {
+    applyMove(rowSize);
+  }
 }
-
 function moveUp() {
-  // TODO: Flytt spilleren én rad opp hvis det er lov.
+  if (!gameOver && playerIndex - rowSize >= 0) {
+    applyMove(-rowSize);
+  }
 }
 
 function startGame() {
-  // TODO: Tilbakestill modellen og generer en tilfeldig skatteposisjon.
+  playerIndex = 12;
+  moves = 0;
+  gameOver = false;
+  treasureIndex = Math.floor(Math.random() * boardSize);
+  if (treasureIndex === playerIndex) {
+    treasureIndex = (treasureIndex + 1) % boardSize;
+  }
+  updateView();
 }
 
-// TODO: Lag funksjonalitet for å undersøke om skatten er funnet.
-// Husk å oppdatere view etter at modellen er endret.
+function checkTreasure() {
+  if (playerIndex === treasureIndex) {
+    gameOver = true;
+  }
+}
+
+startGame();
